@@ -1,7 +1,7 @@
 import express from 'express';
 import 'dotenv/config';
 import cors from 'cors';
-import userRoutes from './route/user.route.js';
+// import userRoutes from './route/user.route.js';
 import categoryRoutes from './route/category.route.js';
 import menuRoutes from './route/menu.route.js';
 import orderRoutes from './route/order.route.js';
@@ -26,7 +26,7 @@ app.get('/', (req, res) => {
   });
 });
 
-app.use('/api', userRoutes);
+// app.use('/api', userRoutes);
 app.use('/api', categoryRoutes);
 app.use('/api', menuRoutes);
 app.use("/api", orderRoutes);
