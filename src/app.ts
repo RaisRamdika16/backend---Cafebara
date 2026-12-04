@@ -13,6 +13,19 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'API Cafebara berjalan normal di Vercel!',
+    endpoints: {
+      register: 'POST /api/auth/register',
+      login: 'POST /api/auth/login',
+      menus: 'GET /api/menus',
+      orders: 'GET /api/orders'
+    }
+  });
+});
+
 app.use('/api', userRoutes);
 app.use('/api', categoryRoutes);
 app.use('/api', menuRoutes);
