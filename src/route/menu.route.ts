@@ -7,7 +7,7 @@ import { upload } from '../config/cloudinary.js';
 const router = Router();
 
 
-router.get('/menus', verifyToken, onlyAdmin, getAllMenus);
+router.get('/menus', getAllMenus);
 router.post('/menus', verifyToken, onlyAdmin, upload.single('foto_produk'), createMenu);
 router.put('/menus/:id', verifyToken, onlyAdmin, upload.single('foto_produk'), updateMenu);
 router.delete('/menus/:id', verifyToken, onlyAdmin, deleteMenu);

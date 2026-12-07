@@ -1,7 +1,7 @@
 import express from 'express';
 import 'dotenv/config';
 import cors from 'cors';
-// import userRoutes from './route/user.route.js';
+import userRoutes from './route/user.route.js';
 import categoryRoutes from './route/category.route.js';
 import menuRoutes from './route/menu.route.js';
 import orderRoutes from './route/order.route.js';
@@ -18,15 +18,15 @@ app.get('/', (req, res) => {
     status: 'success',
     message: 'API Cafebara berjalan normal di Vercel!',
     endpoints: {
-      register: 'POST /api/auth/register',
-      login: 'POST /api/auth/login',
+      register: 'POST /api/register',
+      login: 'POST /api/login',
       menus: 'GET /api/menus',
       orders: 'GET /api/orders'
     }
   });
 });
 
-// app.use('/api', userRoutes);
+app.use('/api', userRoutes);
 app.use('/api', categoryRoutes);
 app.use('/api', menuRoutes);
 app.use("/api", orderRoutes);
