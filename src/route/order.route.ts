@@ -7,7 +7,7 @@ const router = Router();
 
 router.post('/orders', verifyToken, createOrder);
 router.put('/orders/bayar/:id', verifyToken, payOrder);
-router.get('/orders', verifyToken, onlyAdmin, getAllOrders);
+router.get('/orders', getAllOrders);
 router.get('/orders/my', verifyToken, getMyOrders);
 
 export default router;
